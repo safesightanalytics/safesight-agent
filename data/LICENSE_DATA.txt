@@ -1,0 +1,16 @@
+SafeSight CVE-Fix Tasks - Free Sample (pilot v0.1)
+Safe Sight Analytics, LLC (https://safesightanalytics.com)
+
+1. Metadata, task formatting, problem-statement compilation, the evaluation harness and the
+   documentation in this sample are licensed under Creative Commons Attribution 4.0
+   International (CC-BY-4.0): https://creativecommons.org/licenses/by/4.0/
+   Attribution: Safe Sight Analytics, LLC.
+
+2. Code in the gold patches and test patches, and the upstream repositories the tasks apply to,
+   remains under each upstream project's license: MIT, Apache-2.0, BSD-2-Clause or BSD-3-Clause.
+   Each task folder includes the upstream LICENSE file and, where the project has one, its NOTICE
+   file. Keep these notices when redistributing.
+
+3. Advisory text adapted in the problem statements comes from the GitHub Advisory Database,
+   licensed under CC-BY-4.0 (https://github.com/github/advisory-database). CVE identifiers and
+   CVSS metadata are also published by the NIST National Vulnerability Database (NVD).

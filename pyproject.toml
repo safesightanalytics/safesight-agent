@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "safesight-agent"
+version = "0.1.0"
+description = "Open-source agent runtime, evaluation harness, and opt-in trajectory sharing toolkit for SEC/CVE research and CVE-Fix coding tasks."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Safe Sight Analytics, LLC" }
+]
+keywords = ["ai-agents", "benchmark", "trajectories", "cve", "sec-edgar", "evaluation", "coding-agent"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "pandas>=2.0.0",
+  "pyarrow>=14.0.0",
+  "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+safesight = "safesight_agent.cli:main"
+
+[project.urls]
+Homepage = "https://safesightanalytics.com"
+Benchmark = "https://huggingface.co/datasets/safesightanalytics/safesight-agent-bench"
+Leaderboard = "https://huggingface.co/spaces/safesightanalytics/safesight-agent-bench-leaderboard"
+
+[tool.setuptools.packages.find]
+include = ["safesight_agent*"]
+
+[tool.setuptools.package-data]
+safesight_agent = ["data/*.jsonl", "data/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
