@@ -41,6 +41,8 @@ safesight = "safesight_agent.cli:main"
 
 [project.urls]
 Homepage = "https://safesightanalytics.com"
+Repository = "https://github.com/safesightanalytics/safesight-agent"
+Issues = "https://github.com/safesightanalytics/safesight-agent/issues"
 Benchmark = "https://huggingface.co/datasets/safesightanalytics/safesight-agent-bench"
 Leaderboard = "https://huggingface.co/spaces/safesightanalytics/safesight-agent-bench-leaderboard"
 

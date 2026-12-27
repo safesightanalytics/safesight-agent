@@ -2,6 +2,8 @@
 
 Thank you for your interest in contributing to `safesight-agent`!
 
+Repository: [github.com/safesightanalytics/safesight-agent](https://github.com/safesightanalytics/safesight-agent). Please open issues and pull requests there.
+
 ## Development Setup
 
 ```bash

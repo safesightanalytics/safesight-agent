@@ -1,5 +1,7 @@
 # SafeSight Agent (`safesight-agent`)
 
+[![CI](https://github.com/safesightanalytics/safesight-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/safesightanalytics/safesight-agent/actions/workflows/ci.yml)
+
 An open-source, pip-installable agent runtime, deterministic evaluation harness, and trajectory recording toolkit built by **Safe Sight Analytics, LLC**.
 
 Run tool-using LLM agents on:
@@ -12,6 +14,7 @@ Every run records structured **open JSONL trajectories** (`safesight.trajectory.
 
 ## Ecosystem Links
 
+- **Source code:** [github.com/safesightanalytics/safesight-agent](https://github.com/safesightanalytics/safesight-agent)
 - **Website:** [safesightanalytics.com](https://safesightanalytics.com)
 - **SafeSight Agent Bench (460 SEC/CVE tasks):** [huggingface.co/datasets/safesightanalytics/safesight-agent-bench](https://huggingface.co/datasets/safesightanalytics/safesight-agent-bench)
 - **Public Leaderboard:** [huggingface.co/spaces/safesightanalytics/safesight-agent-bench-leaderboard](https://huggingface.co/spaces/safesightanalytics/safesight-agent-bench-leaderboard)
