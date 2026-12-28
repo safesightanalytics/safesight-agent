@@ -2,7 +2,19 @@
 
 [![CI](https://github.com/safesightanalytics/safesight-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/safesightanalytics/safesight-agent/actions/workflows/ci.yml)
 
+[![PyPI](https://img.shields.io/pypi/v/safesight-agent.svg)](https://pypi.org/project/safesight-agent/)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 An open-source, pip-installable agent runtime, deterministic evaluation harness, and trajectory recording toolkit built by **Safe Sight Analytics, LLC**.
+
+**Two public leaderboards you can submit to:**
+
+| Leaderboard | What it measures | Current best |
+|---|---|---|
+| [SEC/CVE Agent Bench](https://huggingface.co/spaces/safesightanalytics/safesight-agent-bench-leaderboard) | Multi-step tool use over SEC filings and CVE records, 400 held-out tasks | Gemini 3.8 Flash, 96.25% |
+| [Fresh Bug-Fix (monthly)](https://huggingface.co/spaces/safesightanalytics/safesight-fresh-bugfix-leaderboard) | Real bug fixes merged shortly before each monthly release, 30 held-out tasks | Gemini 3.8 Flash, 50% (Dec 2026) |
+
+New here? Install from PyPI and run the bundled coding tasks with the zero-key mock backend in under a minute ([Quickstart](#quickstart)). To enter a leaderboard, see [Submit your model](#submit-your-model-to-the-leaderboards).
 
 Run tool-using LLM agents on:
 1. **SEC & CVE Research Environment** — 9 deterministic tools over SEC EDGAR 10-K/8-K filings and NVD/CISA KEV vulnerability records, with automated grading.
@@ -30,10 +42,10 @@ Every run records structured **open JSONL trajectories** (`safesight.trajectory.
 ### 1. Install
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e ".[dev]"
+pip install safesight-agent
 ```
+
+To work on the toolkit itself, clone this repository and run `pip install -e ".[dev]"` instead.
 
 ### 2. List bundled CVE-Fix free sample tasks
 
@@ -145,6 +157,16 @@ Submit `preds_my-model_2026-12.jsonl` as described in the dataset's `SUBMISSION.
 
 ---
 
+## Harbor format (RL environments)
+
+The 10-task public Fresh Bug-Fix free sample is also packaged as [Harbor](https://www.harborframework.com/docs/tasks) task folders in [`environments/harbor/fresh-bugfix-sample`](environments/harbor/fresh-bugfix-sample), the format used by Terminal-Bench. The same folders load in Prime Intellect's verifiers through its Harbor adapter. Each task has an instruction, a Dockerfile that checks out the repository before the fix and prunes later history, a reference solution, and a verifier that writes a 0/1 reward. On the sample, the reference solution scores 1 on all 10 tasks and an untouched checkout scores 0 on all 10.
+
+```bash
+harbor run -p environments/harbor/fresh-bugfix-sample -a oracle
+```
+
+---
+
 ## Submit your model to the leaderboards
 
 You can run your own model on either public leaderboard with this harness and send us the results. We regrade every submission against held-out answers and add verified results. See [SUBMITTING.md](SUBMITTING.md) for the commands, output formats and the [submission issue template](https://github.com/safesightanalytics/safesight-agent/issues/new?template=leaderboard_submission.yml).
@@ -155,6 +177,8 @@ You can run your own model on either public leaderboard with this harness and se
 ## Documentation
 
 - [SUBMITTING.md](SUBMITTING.md) — How to submit a model to the SafeSight leaderboards
+- [environments/harbor/fresh-bugfix-sample](environments/harbor/fresh-bugfix-sample) — Fresh Bug-Fix free sample in Harbor format
+- [docs/leaderboards-report.md](docs/leaderboards-report.md) — Technical report on both leaderboards
 - [docs/TRAJECTORY_SCHEMA.md](docs/TRAJECTORY_SCHEMA.md) — Open JSONL trajectory schema (`safesight.trajectory.v1`)
 - [PRIVACY.md](PRIVACY.md) — Opt-in sharing policy & automatic secret/PII scrubbing
 - [CONTRIBUTING.md](CONTRIBUTING.md) — Development setup, tests, and contribution guidelines

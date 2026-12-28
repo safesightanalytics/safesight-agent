@@ -1,0 +1,31 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "safesightanalytics/go-pr-332-marcosnils_bin"
+version = "1.0.0"
+description = "SafeSight Fresh Bug-Fix sample task: fix a real bug in marcosnils/bin (go), graded by execution."
+authors = [{ name = "Safe Sight Analytics, LLC" }]
+keywords = ["bug-fix", "swe-bench", "coding-agent", "go", "fresh"]
+
+[metadata]
+instance_id = "go__PR-332__marcosnils_bin"
+repo = "marcosnils/bin"
+language = "go"
+base_commit = "b8bc9653dd4ce95e54cad4be7f7d03fd28da0f65"
+upstream_license = "MIT"
+source = "SafeSight Fresh Bug-Fix Tasks free sample (https://huggingface.co/datasets/safesightanalytics/safesight-fresh-bugfix-tasks-sample)"
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 1200.0
+os = "linux"
+cpus = 2
+memory_mb = 4096
+workdir = "/repo"

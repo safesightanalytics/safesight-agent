@@ -1,0 +1,31 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "safesightanalytics/go-pr-1576-bazel-contrib_buildtools"
+version = "1.0.0"
+description = "SafeSight Fresh Bug-Fix sample task: fix a real bug in bazel-contrib/buildtools (go), graded by execution."
+authors = [{ name = "Safe Sight Analytics, LLC" }]
+keywords = ["bug-fix", "swe-bench", "coding-agent", "go", "fresh"]
+
+[metadata]
+instance_id = "go__PR-1576__bazel-contrib_buildtools"
+repo = "bazel-contrib/buildtools"
+language = "go"
+base_commit = "dab6f7d1b346e70de5a3bedfc1724f2f20226b90"
+upstream_license = "Apache-2.0"
+source = "SafeSight Fresh Bug-Fix Tasks free sample (https://huggingface.co/datasets/safesightanalytics/safesight-fresh-bugfix-tasks-sample)"
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 1200.0
+os = "linux"
+cpus = 2
+memory_mb = 4096
+workdir = "/repo"

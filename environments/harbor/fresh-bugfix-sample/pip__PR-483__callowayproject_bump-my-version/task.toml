@@ -1,0 +1,31 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "safesightanalytics/pip-pr-483-callowayproject_bump-my-version"
+version = "1.0.0"
+description = "SafeSight Fresh Bug-Fix sample task: fix a real bug in callowayproject/bump-my-version (python), graded by execution."
+authors = [{ name = "Safe Sight Analytics, LLC" }]
+keywords = ["bug-fix", "swe-bench", "coding-agent", "python", "fresh"]
+
+[metadata]
+instance_id = "pip__PR-483__callowayproject_bump-my-version"
+repo = "callowayproject/bump-my-version"
+language = "python"
+base_commit = "5970bc177cc30e7b1f287ffc035ec8523cf5c814"
+upstream_license = "MIT"
+source = "SafeSight Fresh Bug-Fix Tasks free sample (https://huggingface.co/datasets/safesightanalytics/safesight-fresh-bugfix-tasks-sample)"
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 1200.0
+os = "linux"
+cpus = 2
+memory_mb = 4096
+workdir = "/repo"

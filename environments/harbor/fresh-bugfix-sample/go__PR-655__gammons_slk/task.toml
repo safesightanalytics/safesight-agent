@@ -1,0 +1,31 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "safesightanalytics/go-pr-655-gammons_slk"
+version = "1.0.0"
+description = "SafeSight Fresh Bug-Fix sample task: fix a real bug in gammons/slk (go), graded by execution."
+authors = [{ name = "Safe Sight Analytics, LLC" }]
+keywords = ["bug-fix", "swe-bench", "coding-agent", "go", "fresh"]
+
+[metadata]
+instance_id = "go__PR-655__gammons_slk"
+repo = "gammons/slk"
+language = "go"
+base_commit = "70fef2c1b86f3fefe67ba29fa93f3f1109f6d6bb"
+upstream_license = "MIT"
+source = "SafeSight Fresh Bug-Fix Tasks free sample (https://huggingface.co/datasets/safesightanalytics/safesight-fresh-bugfix-tasks-sample)"
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 1200.0
+os = "linux"
+cpus = 2
+memory_mb = 4096
+workdir = "/repo"

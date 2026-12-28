@@ -1,0 +1,23 @@
+{
+  "instance_id": "go__PR-332__marcosnils_bin",
+  "repo": "marcosnils/bin",
+  "language": "go",
+  "ecosystem": "go",
+  "base_commit": "b8bc9653dd4ce95e54cad4be7f7d03fd28da0f65",
+  "FAIL_TO_PASS": [
+    "github.com/marcosnils/bin/pkg/config::TestGetDefaultPathCreatesMissingLocalBin"
+  ],
+  "PASS_TO_PASS": [
+    "github.com/marcosnils/bin/pkg/config::TestGetDefaultPathDoesNotCreateOtherDirs",
+    "github.com/marcosnils/bin/pkg/config::TestGetDefaultPathPrefersExistingWritableDirOverCreatingLocalBin"
+  ],
+  "test_files": [
+    "pkg/config/config_unix_test.go"
+  ],
+  "test_packages": [
+    "./pkg/config"
+  ],
+  "test_runner": null,
+  "package_manager": null,
+  "spdx_license": "MIT"
+}

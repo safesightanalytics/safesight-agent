@@ -1,0 +1,15 @@
+diff --git a/internal/ui/vimedit/motion.go b/internal/ui/vimedit/motion.go
+index 95935d8d..ec5d47a0 100644
+--- a/internal/ui/vimedit/motion.go
++++ b/internal/ui/vimedit/motion.go
+@@ -489,9 +489,7 @@ func (b *buf) find(p int, cmd string, ch rune, n int, again bool) (int, bool) {
+ 	case "T":
+ 		q++
+ 	}
+-	if q == p {
+-		return 0, false
+-	}
++	// q == p is a hit too: dt) on the last character before ) deletes it.
+ 	return q, true
+ }
+ 

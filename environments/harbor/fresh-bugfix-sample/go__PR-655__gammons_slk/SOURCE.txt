@@ -1,0 +1,7 @@
+Repository: https://github.com/gammons/slk
+Pull Request (#655): https://github.com/gammons/slk/pull/655
+Merged at: 2026-12-24T14:21:48Z
+Base commit: https://github.com/gammons/slk/commit/70fef2c1b86f3fefe67ba29fa93f3f1109f6d6bb
+Fix commit: https://github.com/gammons/slk/commit/56e2bf1b733ba4e7410735348f236c066f86c27f
+Upstream License: MIT (see LICENSE)
+Packaging & problem statement: Safe Sight Analytics, LLC — CC-BY-4.0.

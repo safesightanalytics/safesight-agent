@@ -1,0 +1,7 @@
+Repository: https://github.com/callowayproject/bump-my-version
+Pull Request (#483): https://github.com/callowayproject/bump-my-version/pull/483
+Merged at: 2026-12-27T14:06:41Z
+Base commit: https://github.com/callowayproject/bump-my-version/commit/5970bc177cc30e7b1f287ffc035ec8523cf5c814
+Fix commit: https://github.com/callowayproject/bump-my-version/commit/3d9ec66874d60864108034663792208cf4ce6e5e
+Upstream License: MIT (see LICENSE)
+Packaging & problem statement: Safe Sight Analytics, LLC — CC-BY-4.0.

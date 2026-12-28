@@ -1,0 +1,17 @@
+SafeSight Fresh Bug-Fix Tasks (v0.1) — Licensing Notice
+
+1. Safe Sight Analytics, LLC Packaging (CC-BY-4.0)
+   The dataset schema, neutral problem statements, split definitions, evaluation
+   harness, documentation, and curation metadata are copyright (c) 2026
+   Safe Sight Analytics, LLC and licensed under the Creative Commons Attribution
+   4.0 International License (CC-BY-4.0):
+   https://creativecommons.org/licenses/by/4.0/
+
+2. Upstream Code, Patches, and Tests (Permissive Open-Source Licenses)
+   Each task's gold.patch and test.patch are derived from a permissively licensed
+   open-source repository (37 MIT, 12 Apache-2.0, 1 BSD-3-Clause). Every per-task folder under tasks/<instance_id>/
+   preserves the upstream project's verbatim LICENSE file (and NOTICE file where
+   present) along with exact commit provenance in SOURCE.txt.
+
+Publisher: Safe Sight Analytics, LLC (https://safesightanalytics.com)
+Contact: matthew@safesightanalytics.com

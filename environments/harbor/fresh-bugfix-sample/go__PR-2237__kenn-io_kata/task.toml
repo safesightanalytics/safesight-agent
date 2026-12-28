@@ -1,0 +1,31 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "safesightanalytics/go-pr-2237-kenn-io_kata"
+version = "1.0.0"
+description = "SafeSight Fresh Bug-Fix sample task: fix a real bug in kenn-io/kata (go), graded by execution."
+authors = [{ name = "Safe Sight Analytics, LLC" }]
+keywords = ["bug-fix", "swe-bench", "coding-agent", "go", "fresh"]
+
+[metadata]
+instance_id = "go__PR-2237__kenn-io_kata"
+repo = "kenn-io/kata"
+language = "go"
+base_commit = "ba04e3e97300f4fb8cda846ad79c1289a2ffa6dd"
+upstream_license = "MIT"
+source = "SafeSight Fresh Bug-Fix Tasks free sample (https://huggingface.co/datasets/safesightanalytics/safesight-fresh-bugfix-tasks-sample)"
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 1200.0
+os = "linux"
+cpus = 2
+memory_mb = 4096
+workdir = "/repo"

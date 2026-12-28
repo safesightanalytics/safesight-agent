@@ -1,0 +1,7 @@
+Repository: https://github.com/bazel-contrib/buildtools
+Pull Request (#1576): https://github.com/bazel-contrib/buildtools/pull/1576
+Merged at: 2026-12-27T13:43:13Z
+Base commit: https://github.com/bazel-contrib/buildtools/commit/dab6f7d1b346e70de5a3bedfc1724f2f20226b90
+Fix commit: https://github.com/bazel-contrib/buildtools/commit/be620842f7c2ce0dd4dd716dbd0b39d00e16d5f4
+Upstream License: Apache-2.0 (see LICENSE)
+Packaging & problem statement: Safe Sight Analytics, LLC — CC-BY-4.0.

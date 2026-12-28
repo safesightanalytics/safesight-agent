@@ -1,0 +1,7 @@
+Repository: https://github.com/Siddhant-K-code/agent-trace
+Pull Request (#933): https://github.com/Siddhant-K-code/agent-trace/pull/933
+Merged at: 2026-12-27T12:00:58Z
+Base commit: https://github.com/Siddhant-K-code/agent-trace/commit/9d567d4b673f95c9a4f758d6243733199dfc61e4
+Fix commit: https://github.com/Siddhant-K-code/agent-trace/commit/986d04a692a018366e740dad7fc2104c8d86c6ec
+Upstream License: MIT (see LICENSE)
+Packaging & problem statement: Safe Sight Analytics, LLC — CC-BY-4.0.
