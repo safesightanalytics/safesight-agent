@@ -43,7 +43,7 @@ CVE_FIX_TOOLS_SPEC: List[Dict[str, Any]] = [
     },
     {
         "name": "edit_file",
-        "description": "Edit a file by replacing an exact substring old_text with new_text. Use empty old_text to create/overwrite a new file.",
+        "description": "Edit a file by replacing an exact substring old_text with new_text (old_text must occur exactly once; do not include the line numbers shown by read_file). Use empty old_text to create/overwrite a file.",
         "parameters": {
             "type": "object",
             "properties": {
@@ -55,8 +55,33 @@ CVE_FIX_TOOLS_SPEC: List[Dict[str, Any]] = [
         },
     },
     {
+        "name": "str_replace",
+        "description": "Edit an existing file by replacing the exact text old_str with new_str (str_replace-style edit). old_str must match exactly once, including whitespace and indentation; do not include the line numbers shown by read_file.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "path": {"type": "string", "description": "Relative file path inside the repository"},
+                "old_str": {"type": "string", "description": "Exact existing text to replace (must occur exactly once)"},
+                "new_str": {"type": "string", "description": "Replacement text"},
+            },
+            "required": ["path", "old_str", "new_str"],
+        },
+    },
+    {
+        "name": "write_file",
+        "description": "Create a new file, or overwrite an existing file, with the given content. Prefer edit_file or str_replace for small changes to existing files.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "path": {"type": "string", "description": "Relative file path inside the repository"},
+                "content": {"type": "string", "description": "Full content to write"},
+            },
+            "required": ["path", "content"],
+        },
+    },
+    {
         "name": "run_shell",
-        "description": "Run a shell command inside the sandboxed repository checkout (e.g. run tests, inspect git status).",
+        "description": "Run a shell command inside the repository checkout (e.g. run tests, inspect git status or git diff). No network access; dependencies cannot be downloaded.",
         "parameters": {
             "type": "object",
             "properties": {
@@ -76,7 +101,7 @@ CVE_FIX_TOOLS_SPEC: List[Dict[str, Any]] = [
     },
     {
         "name": "submit_patch",
-        "description": "Finalize the coding episode and submit the current git diff as the security fix patch.",
+        "description": "Finish the task and submit the current git diff (including new files) as your patch. Call this after you have edited the code and checked the change.",
         "parameters": {
             "type": "object",
             "properties": {

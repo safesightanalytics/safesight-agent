@@ -4,7 +4,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 SCHEMA_VERSION = "safesight.trajectory.v1"
 
 HF_BENCH_REPO = "safesightanalytics/safesight-agent-bench"

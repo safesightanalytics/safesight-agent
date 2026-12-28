@@ -106,6 +106,45 @@ You will see an exact preview of record counts, models, fields, and redactions, 
 
 ---
 
+## SafeSight Fresh Bug-Fix Leaderboard (monthly)
+
+The [SafeSight Fresh Bug-Fix Leaderboard](https://huggingface.co/spaces/safesightanalytics/safesight-fresh-bugfix-leaderboard) scores coding agents on real bug fixes from pull requests merged shortly before each monthly release, so the fixes are unlikely to be in a model's training data. Each month adds about 30 held-out, execution-verified tasks across Go, Python, JavaScript and TypeScript.
+
+The public task files are on Hugging Face: [safesightanalytics/safesight-fresh-bugfix-leaderboard](https://huggingface.co/datasets/safesightanalytics/safesight-fresh-bugfix-leaderboard). Gold patches and tests are held out and graded by Safe Sight Analytics.
+
+The CVE-Fix coding environment in `safesight-agent` 0.2.0 runs these tasks. It checks out the repository at `base_commit`, lets the agent inspect and edit the code with `list_files`, `search_code`, `read_file`, `edit_file`, `str_replace`, `write_file`, `run_shell` and `git_diff`, and records the final unified diff, including new files. Each model turn counts as one step, and each tool result reports the steps remaining. If the step limit is reached, the current git diff is submitted automatically.
+
+The shell runs inside bubblewrap when it is available, with no network. Host project files outside the checkout are not mounted; read-only toolchain caches are, and their paths can appear in command output. Git history after `base_commit` is pruned, so later commits, including the merged fix, are not readable from the checkout.
+
+Do not pass `--eval`: the tests are held out, and Safe Sight Analytics grades submissions. Grading ignores changes the agent made to test files, so the held-out tests are the ones that run.
+
+```bash
+# Download data/2026-12.jsonl from the dataset page, then run an agent on it
+safesight run \
+  --env cve-fix \
+  --provider gemini \
+  --model gemini-3.5-flash-lite \
+  --tasks 2026-12.jsonl \
+  --max-steps 30 \
+  --output runs/fresh_bugfix_2026-12.jsonl
+```
+
+Convert the recorded trajectories to the submission format (one row per task):
+
+```bash
+python3 - <<'PY'
+import json
+with open("runs/fresh_bugfix_2026-12.jsonl") as src, open("preds_my-model_2026-12.jsonl", "w") as dst:
+    for line in src:
+        rec = json.loads(line)
+        dst.write(json.dumps({"instance_id": rec["task_id"], "model_patch": rec.get("final_output") or ""}) + "\n")
+PY
+```
+
+Submit `preds_my-model_2026-12.jsonl` as described in the dataset's `SUBMISSION.md`. A task counts as resolved only if every FAIL_TO_PASS test passes and every PASS_TO_PASS test still passes.
+
+---
+
 ## Documentation
 
 - [docs/TRAJECTORY_SCHEMA.md](docs/TRAJECTORY_SCHEMA.md) — Open JSONL trajectory schema (`safesight.trajectory.v1`)
