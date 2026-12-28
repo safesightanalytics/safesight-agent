@@ -13,41 +13,41 @@ name = "Safe Sight Analytics, LLC"
 
 [[tasks]]
 name = "safesightanalytics/go-pr-1576-bazel-contrib_buildtools"
-digest = "sha256:c009d4fc714e0443dfafa1f1fc408ecf7c54c6b713fa430a925d911b6a323815"
+digest = "sha256:d5daeace30e29f41ed50de04bea00412768266915651b65cc0571261f2ecbff9"
 
 [[tasks]]
 name = "safesightanalytics/go-pr-2237-kenn-io_kata"
-digest = "sha256:abc4a406af0e154e1c97717eca1015bdbaf0f1fec3069e2b683bd53dc882773d"
+digest = "sha256:e68d1ba523771cab1691ae0371bb129e35003977ccb6a7c538dbe92ce8e8f162"
 
 [[tasks]]
 name = "safesightanalytics/go-pr-332-marcosnils_bin"
-digest = "sha256:d3df3caf36d9efc7f005664a4756f8efe73d7c85c3e05f1807b8244cc5f03124"
+digest = "sha256:e462bba5d6ef76bb7461a05ce79026df4f86a4552b88ba701ef6ddd33378304e"
 
 [[tasks]]
 name = "safesightanalytics/go-pr-655-gammons_slk"
-digest = "sha256:78f91148f4f37776a9248c8ceaf299c89e90dd423d40e52d71314ee83fc233e4"
+digest = "sha256:a32d94256a5cebb552d7307351c68f7dafcb028d64bab5bf7e5fe71eafed59d2"
 
 [[tasks]]
 name = "safesightanalytics/npm-pr-132-daquinoaldo_https-localhost"
-digest = "sha256:be644f6eb51f7de09d70aa024af61440939c1ed5b4e58a85a3ecfbf764241306"
+digest = "sha256:04d1317d408473600f6aebe476120220b6e585144dbec1dbea7ef053659aa011"
 
 [[tasks]]
 name = "safesightanalytics/npm-pr-3073-intlify_vue-i18n"
-digest = "sha256:f2862bfd05f697364d769fa04f91ae6fc586d0453c616a8d723e974152585acb"
+digest = "sha256:e9d56e1bfeb98786a0d9413ab2b8f51954b16060bc363cd7c3c4efc0ec74865b"
 
 [[tasks]]
 name = "safesightanalytics/npm-pr-417-ravelloh_insightflare"
-digest = "sha256:6e4e513cfcbc817e10bf78edaceb6f82f381678f35dfacbb6f190f68bfee87c7"
+digest = "sha256:77ed74a4e95f8153c458325454340040cf96a8d577fdc5e2db89ddea57393f6a"
 
 [[tasks]]
 name = "safesightanalytics/pip-pr-255-gamehunterkaan_autopwn-suite"
-digest = "sha256:bc2a775c1dea66a860b5ea21fb0b9efa3ef1f3b1da955d3a60099884c27b4d06"
+digest = "sha256:f048df9938cca95f09b11b5f354d656b02fa5bf78cb6a1cae550264bead40514"
 
 [[tasks]]
 name = "safesightanalytics/pip-pr-483-callowayproject_bump-my-version"
-digest = "sha256:302bcc58e0bd4db321f830702f4b2f6a97453b7c4691f6fc2483aa94aebdb93b"
+digest = "sha256:8ded9fa39caa0c2f9adf526dd55dca539a1d1dd2e5e6fec347f00883f79d2ef4"
 
 [[tasks]]
 name = "safesightanalytics/pip-pr-933-siddhant-k-code_agent-trace"
-digest = "sha256:6a08d0205e57ce87250c4ae02019c732395b942a1945a64c6ef81799f112679d"
+digest = "sha256:3f1eaf0c2aa19901133b792008d65c148e881fc8d7a10ba86804315e4f2966d5"
 

@@ -1,0 +1,53 @@
+{
+  "instance_id": "pip__PR-933__Siddhant-K-code_agent-trace",
+  "repo": "Siddhant-K-code/agent-trace",
+  "language": "python",
+  "ecosystem": "pip",
+  "base_commit": "9d567d4b673f95c9a4f758d6243733199dfc61e4",
+  "FAIL_TO_PASS": [
+    "tests/test_coverage_report.py::TestSourcePaths::test_cypress_spec_paths",
+    "tests/test_suppression_changes.py::TestSuppressionEvidence::test_cypress_it_skip_is_suppression_evidence"
+  ],
+  "PASS_TO_PASS": [
+    "tests/test_coverage_report.py::TestApplyCoverage::test_unknown_coverage_keeps_the_status",
+    "tests/test_coverage_report.py::TestApplyCoverage::test_zero_coverage_makes_present_partial",
+    "tests/test_coverage_report.py::TestCompareCoverage::test_absolute_paths_inside_the_checkout_match_exactly",
+    "tests/test_coverage_report.py::TestCompareCoverage::test_classifies_each_changed_source_file",
+    "tests/test_coverage_report.py::TestCompareCoverage::test_cobertura_sources_resolve_to_one_file",
+    "tests/test_coverage_report.py::TestCompareCoverage::test_lists_are_capped",
+    "tests/test_coverage_report.py::TestCompareCoverage::test_report_paths_are_rooted_the_way_most_agree",
+    "tests/test_coverage_report.py::TestCompareCoverage::test_unclear_rooting_is_unknown",
+    "tests/test_coverage_report.py::TestCompareCoverage::test_unknown_states",
+    "tests/test_coverage_report.py::TestCompareCoverage::test_windows_paths_are_not_in_a_posix_checkout",
+    "tests/test_coverage_report.py::TestParseCoverage::test_cobertura_filenames_are_relative_to_the_source",
+    "tests/test_coverage_report.py::TestParseCoverage::test_cobertura_reads_class_lines_only",
+    "tests/test_coverage_report.py::TestParseCoverage::test_coverage_py_json",
+    "tests/test_coverage_report.py::TestParseCoverage::test_go_profile_dedupes_merged_blocks",
+    "tests/test_coverage_report.py::TestParseCoverage::test_istanbul_json",
+    "tests/test_coverage_report.py::TestParseCoverage::test_lcov_merges_repeated_records",
+    "tests/test_coverage_report.py::TestParseCoverage::test_refuses_what_it_cannot_read",
+    "tests/test_coverage_report.py::TestReadCoverage::test_states",
+    "tests/test_coverage_report.py::TestRendering::test_lines_and_cell",
+    "tests/test_coverage_report.py::TestRendering::test_other_states_show_one_line",
+    "tests/test_coverage_report.py::TestSourcePaths::test_source_and_test_files",
+    "tests/test_suppression_changes.py::TestAddedMarkers::test_added_lines_record_file_line_marker_and_no_code",
+    "tests/test_suppression_changes.py::TestAddedMarkers::test_line_numbers_follow_each_hunk",
+    "tests/test_suppression_changes.py::TestAddedMarkers::test_malformed_diff_yields_no_facts",
+    "tests/test_suppression_changes.py::TestAddedMarkers::test_modified_and_moved_lines_keeping_marker_are_ignored",
+    "tests/test_suppression_changes.py::TestAddedMarkers::test_only_a_line_feed_ends_a_row",
+    "tests/test_suppression_changes.py::TestAddedMarkers::test_prose_and_non_test_generic_skips_are_ignored",
+    "tests/test_suppression_changes.py::TestAddedMarkers::test_unchanged_and_removed_markers_are_ignored",
+    "tests/test_suppression_changes.py::TestMarkerTable::test_every_requested_marker_is_in_the_one_table",
+    "tests/test_suppression_changes.py::TestMarkerTable::test_specific_skip_is_not_also_reported_as_generic",
+    "tests/test_suppression_changes.py::TestSuppressionEvidence::test_apply_patch_and_edit_additions_are_found",
+    "tests/test_suppression_changes.py::TestSuppressionEvidence::test_unconfirmed_edit_adds_nothing"
+  ],
+  "test_files": [
+    "tests/test_coverage_report.py",
+    "tests/test_suppression_changes.py"
+  ],
+  "test_packages": null,
+  "test_runner": null,
+  "package_manager": null,
+  "spdx_license": "MIT"
+}

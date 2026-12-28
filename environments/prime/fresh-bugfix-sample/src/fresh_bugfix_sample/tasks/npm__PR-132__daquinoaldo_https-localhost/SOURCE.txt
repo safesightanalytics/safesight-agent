@@ -1,0 +1,7 @@
+Repository: https://github.com/daquinoaldo/https-localhost
+Pull Request (#132): https://github.com/daquinoaldo/https-localhost/pull/132
+Merged at: 2026-12-27T11:22:34Z
+Base commit: https://github.com/daquinoaldo/https-localhost/commit/ebd0043825ff7b15af66e648f164e71b1825678f
+Fix commit: https://github.com/daquinoaldo/https-localhost/commit/bf9560dc5dde5db2e2e4fd91ee46d46ddef11a7e
+Upstream License: MIT (see LICENSE)
+Packaging & problem statement: Safe Sight Analytics, LLC — CC-BY-4.0.

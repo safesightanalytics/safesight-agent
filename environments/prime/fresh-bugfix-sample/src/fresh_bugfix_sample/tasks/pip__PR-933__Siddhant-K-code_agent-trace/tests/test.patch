@@ -1,0 +1,72 @@
+diff --git a/tests/test_coverage_report.py b/tests/test_coverage_report.py
+index 86be201..d2ce579 100644
+--- a/tests/test_coverage_report.py
++++ b/tests/test_coverage_report.py
+@@ -19,6 +19,7 @@ from agent_trace.coverage_report import (
+     coverage_cell,
+     coverage_lines,
+     is_source_path,
++    is_test_path,
+     parse_coverage,
+     read_coverage,
+ )
+@@ -170,6 +171,20 @@ class TestSourcePaths(unittest.TestCase):
+                      "Makefile", "pkg/testdata/a.go"):
+             self.assertFalse(is_source_path(path), path)
+ 
++    def test_cypress_spec_paths(self):
++        for path in (
++            "cypress/e2e/login.cy.ts",
++            "cypress/e2e/login.cy.js",
++            "cypress/integration/login_spec.js",
++            "e2e/login.spec.ts",
++        ):
++            self.assertTrue(is_test_path(path), path)
++
++        for path in (
++            "cypress/support/commands.ts",
++            "cypress.config.ts",
++        ):
++            self.assertFalse(is_test_path(path), path)
+ 
+ class TestCompareCoverage(unittest.TestCase):
+     def test_classifies_each_changed_source_file(self):
+diff --git a/tests/test_suppression_changes.py b/tests/test_suppression_changes.py
+index f8a1ad8..187bf60 100644
+--- a/tests/test_suppression_changes.py
++++ b/tests/test_suppression_changes.py
+@@ -237,3 +237,34 @@ class TestSuppressionEvidence(unittest.TestCase):
+         )
+         events[1].redacted = True
+         self.assertEqual(suppression_evidence(events, results, passed), [])
++
++    def test_cypress_it_skip_is_suppression_evidence(self):
++        diff = (
++            "@@ -1,1 +1,2 @@\n"
++            " function login() {}\n"
++            '+it.skip("login test", () => {});\n'
++        )
++        events, results, _ = _edit_events(
++            diff,
++            path="cypress/e2e/login.cy.ts",
++        )
++        passed = {0: ("passed", 0, "")}
++
++        self.assertEqual(
++            suppression_evidence(events, results, passed),
++            [
++                (
++                    0,
++                    {
++                        "file": "cypress/e2e/login.cy.ts",
++                        "line": 2,
++                        "kind": "skip",
++                        "marker": ".skip(",
++                    },
++                )
++            ],
++        )
++
++
++if __name__ == "__main__":
++    unittest.main()

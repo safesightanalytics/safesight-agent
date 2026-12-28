@@ -1,0 +1,30 @@
+{
+  "instance_id": "npm__PR-3073__intlify_vue-i18n",
+  "repo": "intlify/vue-i18n",
+  "language": "typescript",
+  "ecosystem": "npm",
+  "base_commit": "339bd57a6c69321b998f297019b0739e356385ca",
+  "FAIL_TO_PASS": [
+    "packages/shared/test/utils.test.ts::generateCodeFrame limits underline to line text when range spans CRLF",
+    "packages/shared/test/utils.test.ts::generateCodeFrame selects the next line when start is at line start after CRLF",
+    "packages/shared/test/utils.test.ts::generateCodeFrame underlines a range over many CRLF lines",
+    "packages/shared/test/utils.test.ts::generateCodeFrame with CRLF line endings",
+    "packages/shared/test/utils.test.ts::generateCodeFrame with many CRLF lines before the position"
+  ],
+  "PASS_TO_PASS": [
+    "packages/shared/test/utils.test.ts::format",
+    "packages/shared/test/utils.test.ts::generateCodeFrame",
+    "packages/shared/test/utils.test.ts::getOwn",
+    "packages/shared/test/utils.test.ts::isObjectPrototypeKey",
+    "packages/shared/test/utils.test.ts::join",
+    "packages/shared/test/utils.test.ts::makeSymbol",
+    "packages/shared/test/utils.test.ts::toDevtoolsGroupId"
+  ],
+  "test_files": [
+    "packages/shared/test/utils.test.ts"
+  ],
+  "test_packages": null,
+  "test_runner": "vitest",
+  "package_manager": "pnpm",
+  "spdx_license": "MIT"
+}

@@ -1,0 +1,7 @@
+Repository: https://github.com/intlify/vue-i18n
+Pull Request (#3073): https://github.com/intlify/vue-i18n/pull/3073
+Merged at: 2026-12-26T14:25:17Z
+Base commit: https://github.com/intlify/vue-i18n/commit/339bd57a6c69321b998f297019b0739e356385ca
+Fix commit: https://github.com/intlify/vue-i18n/commit/7b1dee3da9d82ebaf4fb8e508f2bacb00dfb32d9
+Upstream License: MIT (see LICENSE)
+Packaging & problem statement: Safe Sight Analytics, LLC — CC-BY-4.0.

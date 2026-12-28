@@ -26,22 +26,22 @@ PRUNE = """RUN git checkout --quiet --detach {base} \\
 
 def dockerfile(meta, row):
     eco = row["ecosystem"]; repo = row["repo"]; base = row["base_commit"]
-    clone = f"RUN git clone --quiet https://github.com/{repo}.git /repo\n" + PRUNE.format(base=base)
+    clone = f"RUN git clone --quiet https://github.com/{repo}.git /repo\nWORKDIR /repo\n" + PRUNE.format(base=base)
     if eco == "go":
         return ("FROM golang:1.27-bookworm\n"
                 "RUN apt-get update && apt-get install -y --no-install-recommends git patch python3 ca-certificates && rm -rf /var/lib/apt/lists/*\n"
                 "ENV GOTOOLCHAIN=auto\n" + clone +
-                "WORKDIR /repo\nRUN go mod download all || go mod download || true\nRUN go test -count=0 ./... >/dev/null 2>&1 || true\n")
+                "RUN go mod download all || go mod download || true\nRUN go test -count=0 ./... >/dev/null 2>&1 || true\n")
     if eco == "pip":
         return ("FROM python:3.13-slim\n"
                 "RUN apt-get update && apt-get install -y --no-install-recommends git patch ca-certificates && rm -rf /var/lib/apt/lists/*\n"
                 "RUN pip install --no-cache-dir uv\n" + clone +
-                "WORKDIR /repo\nRUN uv venv --python 3.13 /opt/venv \\\n && uv pip install --python /opt/venv/bin/python pytest pytest-asyncio pytest-mock \\\n && for spec in '.[test]' '.[tests]' '.[dev]' '.'; do uv pip install --python /opt/venv/bin/python -e \"$spec\" && break; done || true\n"
+                "RUN uv venv --python 3.13 /opt/venv \\\n && uv pip install --python /opt/venv/bin/python pytest pytest-asyncio pytest-mock \\\n && for spec in '.[test]' '.[tests]' '.[dev]' '.'; do uv pip install --python /opt/venv/bin/python -e \"$spec\" && break; done || true\n"
                 "ENV PATH=/opt/venv/bin:$PATH\n")
     return ("FROM node:24-bookworm-slim\n"
             "RUN apt-get update && apt-get install -y --no-install-recommends git patch python3 ca-certificates && rm -rf /var/lib/apt/lists/*\n"
             "RUN corepack enable || true\n" + clone +
-            "WORKDIR /repo\nENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 CI=true\n"
+            "ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 CI=true\n"
             f"RUN {'pnpm install --no-frozen-lockfile' if (row.get('package_manager') or 'npm') == 'pnpm' else ('yarn install' if row.get('package_manager') == 'yarn' else 'npm install --no-audit --no-fund --legacy-peer-deps')} || true\n")
 
 def toml_str(s):
@@ -79,7 +79,21 @@ for tdir in sorted((src / "tasks").iterdir()):
              "- Your changes are graded automatically after you finish. Leave your edits in the working tree; you do not need to commit.\n"
              "- There is no network access.\n")
     (t / "instruction.md").write_text(instr)
-    (t / "environment" / "Dockerfile").write_text(dockerfile(meta, row))
+    docker = dockerfile(meta, row)
+    if iid == "npm__PR-132__daquinoaldo_https-localhost":
+        # Pre-generate localhost certificates while the build still has network.
+        # The verifier runs with no network, and this package otherwise downloads mkcert.
+        docker += ("\n# Pre-generate localhost certificates while the build still has network.\n"
+                   "# The verifier runs with no network, and this package otherwise downloads mkcert.\n"
+                   "RUN node --experimental-strip-types -e 'import { getCerts } from \"./src/certs.ts\"; await getCerts()'\n")
+        # Harbor's no-network egress sidecar has IPv4 but no IPv6, so Node clients
+        # resolve "localhost" to 127.0.0.1 while the server binds it to ::1.
+        docker += ("\n# Harbor runs no-network tasks behind an egress sidecar that has an IPv4 address\n"
+                   "# but no IPv6 address. With Node's default verbatim DNS order this server binds\n"
+                   "# \"localhost\" to ::1, while clients that resolve \"localhost\" with AI_ADDRCONFIG\n"
+                   "# get only 127.0.0.1 and fail with ECONNREFUSED. Prefer IPv4 so both agree.\n"
+                   "ENV NODE_OPTIONS=--dns-result-order=ipv4first\n")
+    (t / "environment" / "Dockerfile").write_text(docker)
     for f in ("LICENSE", "NOTICE"):
         if (tdir / f).exists():
             shutil.copy(tdir / f, t / "environment" / f"upstream_{f}")

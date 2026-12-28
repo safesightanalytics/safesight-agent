@@ -1,0 +1,41 @@
+{
+  "instance_id": "go__PR-2237__kenn-io_kata",
+  "repo": "kenn-io/kata",
+  "language": "go",
+  "ecosystem": "go",
+  "base_commit": "ba04e3e97300f4fb8cda846ad79c1289a2ffa6dd",
+  "FAIL_TO_PASS": [
+    "go.kenn.io/kata/internal/recurrence::TestNext_RuleOutsideCalendarReturnsError"
+  ],
+  "PASS_TO_PASS": [
+    "go.kenn.io/kata/internal/recurrence::TestWalk_ExhaustedReturnsNil",
+    "go.kenn.io/kata/internal/recurrence::TestWalk_InvalidRRuleReturnsError",
+    "go.kenn.io/kata/internal/recurrence::TestWalk_RespectsUNTIL",
+    "go.kenn.io/kata/internal/recurrence::TestWalk_WeeklyDailyMonthly/FREQ=DAILY/2026-05-15",
+    "go.kenn.io/kata/internal/recurrence::TestWalk_WeeklyDailyMonthly/FREQ=DAILY/2027-09-04",
+    "go.kenn.io/kata/internal/recurrence::TestWalk_WeeklyDailyMonthly/FREQ=DAILY/2027-09-05",
+    "go.kenn.io/kata/internal/recurrence::TestWalk_WeeklyDailyMonthly/FREQ=DAILY;BYHOUR=13;UNTIL=20260930T120000/2026-09-29",
+    "go.kenn.io/kata/internal/recurrence::TestWalk_WeeklyDailyMonthly/FREQ=DAILY;BYHOUR=1;BYMINUTE=45;UNTIL=20261101T061500Z/2026-10-31",
+    "go.kenn.io/kata/internal/recurrence::TestWalk_WeeklyDailyMonthly/FREQ=DAILY;BYHOUR=1;UNTIL=20260930/2026-09-29",
+    "go.kenn.io/kata/internal/recurrence::TestWalk_WeeklyDailyMonthly/FREQ=DAILY;BYHOUR=1;UNTIL=20260930/2026-09-30",
+    "go.kenn.io/kata/internal/recurrence::TestWalk_WeeklyDailyMonthly/FREQ=DAILY;BYHOUR=2;BYMINUTE=45;UNTIL=20261025T010000Z/2026-10-24",
+    "go.kenn.io/kata/internal/recurrence::TestWalk_WeeklyDailyMonthly/FREQ=DAILY;UNTIL=20270905/2027-09-04",
+    "go.kenn.io/kata/internal/recurrence::TestWalk_WeeklyDailyMonthly/FREQ=DAILY;UNTIL=20270905T033000Z/2027-09-04",
+    "go.kenn.io/kata/internal/recurrence::TestWalk_WeeklyDailyMonthly/FREQ=MONTHLY;BYDAY=-1FR/2026-05-29",
+    "go.kenn.io/kata/internal/recurrence::TestWalk_WeeklyDailyMonthly/FREQ=MONTHLY;BYMONTHDAY=15/2026-05-15",
+    "go.kenn.io/kata/internal/recurrence::TestWalk_WeeklyDailyMonthly/FREQ=WEEKLY/2026-05-15",
+    "go.kenn.io/kata/internal/recurrence::TestWalk_WeeklyDailyMonthly/FREQ=WEEKLY/2027-09-05",
+    "go.kenn.io/kata/internal/recurrence::TestWalk_WeeklyDailyMonthly/FREQ=WEEKLY;BYDAY=MO,WE,FR/2026-05-11",
+    "go.kenn.io/kata/internal/recurrence::TestWalk_WeeklyDailyMonthly/FREQ=WEEKLY;INTERVAL=2/2026-05-15",
+    "go.kenn.io/kata/internal/recurrence::TestWalk_WeeklyDailyMonthly/FREQ=YEARLY;INTERVAL=300;UNTIL=24000101T000000Z/2026-01-01"
+  ],
+  "test_files": [
+    "internal/recurrence/recurrence_test.go"
+  ],
+  "test_packages": [
+    "./internal/recurrence"
+  ],
+  "test_runner": null,
+  "package_manager": null,
+  "spdx_license": "MIT"
+}

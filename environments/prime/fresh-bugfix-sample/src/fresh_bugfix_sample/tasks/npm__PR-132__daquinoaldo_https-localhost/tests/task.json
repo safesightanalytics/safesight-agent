@@ -1,0 +1,28 @@
+{
+  "instance_id": "npm__PR-132__daquinoaldo_https-localhost",
+  "repo": "daquinoaldo/https-localhost",
+  "language": "typescript",
+  "ecosystem": "npm",
+  "base_commit": "ebd0043825ff7b15af66e648f164e71b1825678f",
+  "FAIL_TO_PASS": [
+    "forwards chunked request bodies for methods without default chunking",
+    "proxy",
+    "relays a chunked non-101 response to a WebSocket upgrade with its body",
+    "relays a fixed-length non-101 response to a WebSocket upgrade with its body"
+  ],
+  "PASS_TO_PASS": [
+    "drops Connection-listed hop-by-hop headers",
+    "forwards request bodies with the correct method",
+    "forwards requests to the target and returns the response",
+    "proxies WebSocket upgrades with the upgrade headers intact",
+    "returns 502 when the upstream is unreachable",
+    "throws for unsupported proxy protocols"
+  ],
+  "test_files": [
+    "test/proxy.test.ts"
+  ],
+  "test_packages": null,
+  "test_runner": "node_test",
+  "package_manager": "pnpm",
+  "spdx_license": "MIT"
+}

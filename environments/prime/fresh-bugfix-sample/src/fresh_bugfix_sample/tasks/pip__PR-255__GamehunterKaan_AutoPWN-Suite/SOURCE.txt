@@ -1,0 +1,7 @@
+Repository: https://github.com/GamehunterKaan/AutoPWN-Suite
+Pull Request (#255): https://github.com/GamehunterKaan/AutoPWN-Suite/pull/255
+Merged at: 2026-12-27T14:07:49Z
+Base commit: https://github.com/GamehunterKaan/AutoPWN-Suite/commit/1f99fc02ddc67677db04a85efcdd1958164dd039
+Fix commit: https://github.com/GamehunterKaan/AutoPWN-Suite/commit/90e0746976725c073155017db30433dd44b91727
+Upstream License: Apache-2.0 (see LICENSE, NOTICE)
+Packaging & problem statement: Safe Sight Analytics, LLC — CC-BY-4.0.

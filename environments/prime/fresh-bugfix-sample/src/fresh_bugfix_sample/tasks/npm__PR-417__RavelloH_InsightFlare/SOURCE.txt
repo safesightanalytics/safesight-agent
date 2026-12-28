@@ -1,0 +1,7 @@
+Repository: https://github.com/RavelloH/InsightFlare
+Pull Request (#417): https://github.com/RavelloH/InsightFlare/pull/417
+Merged at: 2026-12-27T11:40:53Z
+Base commit: https://github.com/RavelloH/InsightFlare/commit/dbc01f0bee3865d2b1c07349a98c4b042187b64f
+Fix commit: https://github.com/RavelloH/InsightFlare/commit/f20de7ac7bf54a9aef3035a76d757970d06a2d1e
+Upstream License: MIT (see LICENSE)
+Packaging & problem statement: Safe Sight Analytics, LLC — CC-BY-4.0.

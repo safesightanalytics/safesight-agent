@@ -1,0 +1,7 @@
+Repository: https://github.com/kenn-io/kata
+Pull Request (#2237): https://github.com/kenn-io/kata/pull/2237
+Merged at: 2026-12-26T20:26:50Z
+Base commit: https://github.com/kenn-io/kata/commit/ba04e3e97300f4fb8cda846ad79c1289a2ffa6dd
+Fix commit: https://github.com/kenn-io/kata/commit/a8ab44b4933775b2af97bb87658f3b60ce5d98fd
+Upstream License: MIT (see LICENSE)
+Packaging & problem statement: Safe Sight Analytics, LLC — CC-BY-4.0.

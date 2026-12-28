@@ -1,0 +1,26 @@
+{
+  "instance_id": "npm__PR-417__RavelloH_InsightFlare",
+  "repo": "RavelloH/InsightFlare",
+  "language": "typescript",
+  "ecosystem": "npm",
+  "base_commit": "dbc01f0bee3865d2b1c07349a98c4b042187b64f",
+  "FAIL_TO_PASS": [
+    "scripts/schema/event-revenue.test.ts::revenue diagnostics preserves cross-window cumulative over-refunds and excludes mismatch-only windows",
+    "scripts/schema/event-revenue.test.ts::revenue diagnostics scopes over_refunded diagnostics to matching purchase currency"
+  ],
+  "PASS_TO_PASS": [
+    "scripts/schema/event-revenue.test.ts::revenue diagnostics compares a rejected refund with the refund it was rejected for",
+    "scripts/schema/event-revenue.test.ts::revenue diagnostics counts refunds that do not fit an order, in all currencies or one",
+    "scripts/schema/event-revenue.test.ts::revenue diagnostics keeps one row per rejected content, ignored once dismissed",
+    "scripts/schema/event-revenue.test.ts::revenue diagnostics lists rejected reports with the recorded order in the range",
+    "scripts/schema/event-revenue.test.ts::revenue diagnostics reports integer overflow explicitly and validates the window",
+    "scripts/schema/event-revenue.test.ts::revenue diagnostics uses the system partial indexes for order lookups"
+  ],
+  "test_files": [
+    "scripts/schema/event-revenue.test.ts"
+  ],
+  "test_packages": null,
+  "test_runner": "vitest",
+  "package_manager": "pnpm",
+  "spdx_license": "MIT"
+}
