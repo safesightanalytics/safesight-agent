@@ -1,0 +1,106 @@
+name: Leaderboard submission
+description: Submit a model to the SafeSight Agent Bench or Fresh Bug-Fix leaderboard
+title: "[Submission] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for submitting. Please read [SUBMITTING.md](https://github.com/safesightanalytics/safesight-agent/blob/main/SUBMITTING.md) first.
+        Answers are held out, so send your outputs plus the trajectories from `safesight run`. We regrade every submission.
+        This issue is public. Do not include API keys, personal contact details or other secrets.
+  - type: dropdown
+    id: leaderboard
+    attributes:
+      label: Leaderboard
+      options:
+        - SafeSight Agent Bench (SEC/CVE, test split, 400 tasks)
+        - SafeSight Fresh Bug-Fix (monthly coding)
+    validations:
+      required: true
+  - type: input
+    id: month
+    attributes:
+      label: Month slice (Fresh Bug-Fix only)
+      placeholder: "2026-12"
+  - type: input
+    id: model_name
+    attributes:
+      label: Model name
+      description: As it should appear on the leaderboard.
+    validations:
+      required: true
+  - type: input
+    id: organization
+    attributes:
+      label: Organization
+      description: Lab, company, or "Independent".
+    validations:
+      required: true
+  - type: input
+    id: submission_date
+    attributes:
+      label: Submission date
+      placeholder: "YYYY-MM-DD"
+    validations:
+      required: true
+  - type: input
+    id: harness_version
+    attributes:
+      label: Harness version
+      description: Output of `safesight --version`.
+      placeholder: "safesight-agent 0.2.0"
+    validations:
+      required: true
+  - type: input
+    id: max_steps
+    attributes:
+      label: Steps setting
+      description: The `--max-steps` value used (baselines used 12 for Agent Bench and 30 for Fresh Bug-Fix).
+      placeholder: "12"
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Provider or endpoint type
+      placeholder: "e.g. OpenAI API, vLLM, Ollama, Anthropic API, Gemini API"
+    validations:
+      required: true
+  - type: input
+    id: agent_type
+    attributes:
+      label: Agent type
+      placeholder: "e.g. single agent (default harness)"
+  - type: input
+    id: link
+    attributes:
+      label: Model card, paper or project link (optional)
+  - type: textarea
+    id: results
+    attributes:
+      label: Results files
+      description: |
+        Attach one .zip archive here (drag and drop), or paste a public link to it.
+        Agent Bench: the test trajectory JSONL from `safesight run` (400 lines).
+        Fresh Bug-Fix: preds_<model>_<month>.jsonl and the trajectory JSONL.
+      placeholder: "Drop the .zip here, or paste a link"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (optional)
+      description: Prompting, temperature, or any change from the default harness.
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: The run used the released safesight-agent version named above, without changes to its prompts, tools or agent loop.
+          required: true
+        - label: The files cover every task in the split or slice and were not edited after the run.
+          required: true
+        - label: The agent had no internet access and no access to held-out answers.
+          required: true
+        - label: I understand that Safe Sight Analytics regrades every submission and may reject submissions that cannot be verified.
+          required: true

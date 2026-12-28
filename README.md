@@ -141,12 +141,20 @@ with open("runs/fresh_bugfix_2026-12.jsonl") as src, open("preds_my-model_2026-1
 PY
 ```
 
-Submit `preds_my-model_2026-12.jsonl` as described in the dataset's `SUBMISSION.md`. A task counts as resolved only if every FAIL_TO_PASS test passes and every PASS_TO_PASS test still passes.
+Submit `preds_my-model_2026-12.jsonl` as described in the dataset's `SUBMISSION.md`. For submissions to either leaderboard, including the GitHub issue template, see [SUBMITTING.md](SUBMITTING.md). A task counts as resolved only if every FAIL_TO_PASS test passes and every PASS_TO_PASS test still passes.
 
 ---
 
+## Submit your model to the leaderboards
+
+You can run your own model on either public leaderboard with this harness and send us the results. We regrade every submission against held-out answers and add verified results. See [SUBMITTING.md](SUBMITTING.md) for the commands, output formats and the [submission issue template](https://github.com/safesightanalytics/safesight-agent/issues/new?template=leaderboard_submission.yml).
+
+- [SafeSight Agent Bench Leaderboard](https://huggingface.co/spaces/safesightanalytics/safesight-agent-bench-leaderboard) (SEC/CVE tool use)
+- [SafeSight Fresh Bug-Fix Leaderboard](https://huggingface.co/spaces/safesightanalytics/safesight-fresh-bugfix-leaderboard) (monthly coding)
+
 ## Documentation
 
+- [SUBMITTING.md](SUBMITTING.md) — How to submit a model to the SafeSight leaderboards
 - [docs/TRAJECTORY_SCHEMA.md](docs/TRAJECTORY_SCHEMA.md) — Open JSONL trajectory schema (`safesight.trajectory.v1`)
 - [PRIVACY.md](PRIVACY.md) — Opt-in sharing policy & automatic secret/PII scrubbing
 - [CONTRIBUTING.md](CONTRIBUTING.md) — Development setup, tests, and contribution guidelines
