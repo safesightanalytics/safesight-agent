@@ -1,0 +1,57 @@
+name: Harbor sample images
+
+# Builds the public Fresh Bug-Fix Harbor sample task images and pushes them to
+# GitHub Container Registry as ghcr.io/safesightanalytics/fresh-bugfix-<task>:1.0.0.
+# The Prime Intellect environment package points each task at these images.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Image tag to push
+        required: false
+        default: "1.0.0"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        task:
+          - go__PR-1576__bazel-contrib_buildtools
+          - go__PR-2237__kenn-io_kata
+          - go__PR-332__marcosnils_bin
+          - go__PR-655__gammons_slk
+          - npm__PR-132__daquinoaldo_https-localhost
+          - npm__PR-3073__intlify_vue-i18n
+          - npm__PR-417__RavelloH_InsightFlare
+          - pip__PR-255__GamehunterKaan_AutoPWN-Suite
+          - pip__PR-483__callowayproject_bump-my-version
+          - pip__PR-933__Siddhant-K-code_agent-trace
+    steps:
+      - uses: actions/checkout@v4
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push
+        env:
+          TASK: ${{ matrix.task }}
+          TAG: ${{ inputs.tag || '1.0.0' }}
+        run: |
+          set -euo pipefail
+          lower="$(echo "$TASK" | tr 'A-Z' 'a-z')"
+          image="ghcr.io/safesightanalytics/fresh-bugfix-${lower}:${TAG}"
+          docker build \
+            --label org.opencontainers.image.source="https://github.com/safesightanalytics/safesight-agent" \
+            --label org.opencontainers.image.description="SafeSight Fresh Bug-Fix Harbor sample task ${TASK}" \
+            --label org.opencontainers.image.licenses="CC-BY-4.0" \
+            -t "$image" \
+            "environments/harbor/fresh-bugfix-sample/${TASK}/environment"
+          docker push "$image"
