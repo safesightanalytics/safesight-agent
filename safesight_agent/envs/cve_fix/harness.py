@@ -71,15 +71,69 @@ def load_cve_fix_tasks(path: Path | str) -> Dict[str, Dict[str, Any]]:
     return tasks
 
 
+def _missing_objects(bare: Path, commit: str) -> List[str]:
+    """Object ids reachable from commit that are absent locally (partial clone)."""
+    rc, out, _ = run_cmd(
+        ["git", "rev-list", "--objects", "--missing=print", f"{commit}^{{commit}}"],
+        cwd=bare,
+        timeout=120,
+    )
+    if rc != 0:
+        return []
+    return [line[1:] for line in out.splitlines() if line.startswith("?")]
+
+
+def _fill_missing_blobs(bare: Path, base_commit: str) -> None:
+    """Download file contents that a blob-filtered (partial) cache does not have.
+
+    The sandbox and the evaluator clone this bare cache locally. A local clone of a
+    partial clone does not lazily fetch missing blobs, so a checkout would silently
+    produce a working tree with the source files missing.
+    """
+    if not _missing_objects(bare, base_commit):
+        return
+    # Preferred: refetch every object from origin without a blob filter.
+    run_cmd(
+        [
+            "git", "-c", "fetch.negotiationAlgorithm=noop", "fetch", "-q", "--refetch", "--no-filter", "origin",
+            "+refs/heads/*:refs/heads/*", "+refs/tags/*:refs/tags/*",
+        ],
+        cwd=bare,
+        timeout=600,
+    )
+    missing = _missing_objects(bare, base_commit)
+    if missing:
+        # Fallback: ask the promisor remote for exactly the missing objects.
+        try:
+            subprocess.run(
+                ["git", "cat-file", "--batch-check=%(objectname)"],
+                cwd=str(bare),
+                input="\n".join(missing) + "\n",
+                env=sanitized_env(),
+                capture_output=True,
+                text=True,
+                timeout=600,
+            )
+        except Exception:
+            pass
+        missing = _missing_objects(bare, base_commit)
+    if missing:
+        raise RuntimeError(
+            f"cached repository {bare.name} is missing {len(missing)} objects for {base_commit[:12]} "
+            "and they could not be downloaded; delete the cached repository and retry"
+        )
+
+
 def ensure_bare_repo(repo: str, base_commit: str, cache_dir: Path | str) -> Path:
     cdir = Path(cache_dir)
     cdir.mkdir(parents=True, exist_ok=True)
     bare = cdir / (repo.replace("/", "__") + ".git")
     if not bare.exists():
+        # Full clone (no --filter=blob:none): later local clones of this cache need the blobs.
         rc, _, err = run_cmd(
-            ["git", "clone", "--bare", "--filter=blob:none", f"https://github.com/{repo}.git", str(bare)],
+            ["git", "clone", "--bare", f"https://github.com/{repo}.git", str(bare)],
             cwd=cdir,
-            timeout=300,
+            timeout=600,
         )
         if rc != 0:
             shutil.rmtree(bare, ignore_errors=True)
@@ -87,6 +141,8 @@ def ensure_bare_repo(repo: str, base_commit: str, cache_dir: Path | str) -> Path
     rc, _, _ = run_cmd(["git", "cat-file", "-e", f"{base_commit}^{{commit}}"], cwd=bare, timeout=30)
     if rc != 0:
         run_cmd(["git", "fetch", "origin", base_commit], cwd=bare, timeout=120)
+    # Repair caches created by older versions, which cloned with --filter=blob:none.
+    _fill_missing_blobs(bare, base_commit)
     return bare
 
 

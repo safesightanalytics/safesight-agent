@@ -2,6 +2,10 @@
 
 All notable changes to `safesight-agent` are documented here.
 
+## 0.2.1 — 2026-12-28
+
+- Fixed the CVE-Fix checkout used by the README quickstart. Repositories were cached with `git clone --bare --filter=blob:none`, and the later local clone of that cache did not download the missing file contents, so the working tree had no source files. The mock gold run then submitted an unapplied patch file and scored resolved=False (passed=0/2). New caches are full bare clones, and caches left by older versions are filled in before checkout. The gold quickstart now resolves both tasks.
+
 ## 0.2.0 — 2026-12-28
 
 Changes to the CVE-Fix coding environment, made after the first Fresh Bug-Fix leaderboard baselines (harness 0.1.0, 10-step limit) spent almost every step reading code and rarely edited a file.
