@@ -1,5 +1,7 @@
 # SafeSight Agent (`safesight-agent`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25755202.svg)](https://doi.org/10.5281/zenodo.25755202)
+
 [![CI](https://github.com/safesightanalytics/safesight-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/safesightanalytics/safesight-agent/actions/workflows/ci.yml)
 
 [![PyPI](https://img.shields.io/pypi/v/safesight-agent.svg)](https://pypi.org/project/safesight-agent/)
