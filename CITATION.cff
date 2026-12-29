@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Safe Sight Agent: Fresh Bug-Fix and agent benchmarks toolkit"
+authors:
+  - name: "Safe Sight Analytics"
+    website: "https://safesightanalytics.com"
+  - family-names: "McChesney"
+    given-names: "Matthew B."
+    affiliation: "Safe Sight Analytics"
+abstract: "Safe Sight Agent is an open-source Python agent runtime, deterministic evaluation harness, and opt-in trajectory recording toolkit. It supports Fresh Bug-Fix, a monthly coding-agent benchmark built from recently merged open-source bug fixes and graded by running project tests, as well as SEC/CVE research and CVE-Fix coding environments."
+license: Apache-2.0
+repository-code: "https://github.com/safesightanalytics/safesight-agent"
+url: "https://safesightanalytics.github.io/safesight-agent/"
+keywords:
+  - "AI agents"
+  - "coding agents"
+  - "benchmarks"
+  - "evaluation"
+  - "software engineering"
+  - "bug fixing"
+  - "agent trajectories"
+  - "CVE"
+  - "SEC EDGAR"
+references:
+  - type: data
+    title: "Fresh Bug-Fix sample on Harbor Hub"
+    authors:
+      - name: "Safe Sight Analytics"
+    url: "https://hub.harborframework.com/orgs/safesightanalytics/datasets/fresh-bugfix-sample"
+  - type: data
+    title: "Safe Sight Agent Benchmarks collection on Hugging Face"
+    authors:
+      - name: "Safe Sight Analytics"
+    url: "https://huggingface.co/collections/safesightanalytics/safe-sight-agent-benchmarks"

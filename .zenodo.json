@@ -1,0 +1,46 @@
+{
+  "title": "Safe Sight Agent: Fresh Bug-Fix and agent benchmarks toolkit",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Safe Sight Analytics"
+    },
+    {
+      "name": "McChesney, Matthew B.",
+      "affiliation": "Safe Sight Analytics"
+    }
+  ],
+  "description": "<p>Safe Sight Agent is an open-source Python agent runtime, deterministic evaluation harness, and opt-in trajectory recording toolkit. It supports Fresh Bug-Fix, a monthly coding-agent benchmark built from recently merged open-source bug fixes and graded by running project tests, as well as SEC/CVE research and CVE-Fix coding environments.</p><p>Code is licensed under Apache-2.0. Bundled sample data retains the separate licensing and upstream attribution described in the repository.</p>",
+  "license": "apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "AI agents",
+    "coding agents",
+    "benchmarks",
+    "evaluation",
+    "software engineering",
+    "bug fixing",
+    "agent trajectories",
+    "CVE",
+    "SEC EDGAR"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://hub.harborframework.com/orgs/safesightanalytics/datasets/fresh-bugfix-sample",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://huggingface.co/collections/safesightanalytics/safe-sight-agent-benchmarks",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://safesightanalytics.github.io/safesight-agent/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}
