@@ -165,6 +165,13 @@ The 10-task public Fresh Bug-Fix free sample is also packaged as [Harbor](https:
 harbor run -p environments/harbor/fresh-bugfix-sample -a oracle
 ```
 
+Published on [Harbor Hub](https://hub.harborframework.com/orgs/safesightanalytics/datasets/fresh-bugfix-sample) as `safesightanalytics/fresh-bugfix-sample`. Download or run the published dataset with:
+
+```bash
+harbor download safesightanalytics/fresh-bugfix-sample
+harbor run -d safesightanalytics/fresh-bugfix-sample -a oracle
+```
+
 ---
 
 ## Submit your model to the leaderboards

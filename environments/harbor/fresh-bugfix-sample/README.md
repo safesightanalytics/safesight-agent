@@ -6,6 +6,15 @@ Each task is a real bug fix from a pull request merged in the 30 days before the
 
 The same folders also load in Prime Intellect's verifiers through its Harbor adapter (`HarborTaskset`), and HUD can import Harbor bundles.
 
+## Harbor Hub
+
+Published on [Harbor Hub](https://hub.harborframework.com/orgs/safesightanalytics/datasets/fresh-bugfix-sample) as `safesightanalytics/fresh-bugfix-sample`. Download or run the published dataset with:
+
+```bash
+harbor download safesightanalytics/fresh-bugfix-sample
+harbor run -d safesightanalytics/fresh-bugfix-sample -a oracle
+```
+
 ## Layout
 
 ```
