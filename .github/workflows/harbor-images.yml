@@ -54,4 +54,9 @@ jobs:
             --label org.opencontainers.image.licenses="CC-BY-4.0" \
             -t "$image" \
             "environments/harbor/fresh-bugfix-sample/${TASK}/environment"
-          docker push "$image"
+          for attempt in 1 2 3; do
+            if docker push "$image"; then exit 0; fi
+            echo "Push attempt ${attempt} failed."
+            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 10)); fi
+          done
+          exit 1
