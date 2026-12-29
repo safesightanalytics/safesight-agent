@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safe Sight Fresh Bug-Fix Index</title>
+  <meta name="description" content="Safe Sight Fresh Bug-Fix Index: a monthly coding-agent leaderboard built from bug fixes merged shortly before each release. Results, methodology, how to run and how to submit.">
+  <link rel="icon" href="assets/safesight-logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#top">
+        <img src="assets/safesight-logo.png" alt="Safe Sight Analytics logo" width="40" height="40">
+        <span>Safe Sight Analytics</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#results">Results</a>
+        <a href="#about">Benchmark</a>
+        <a href="#freshness">Freshness</a>
+        <a href="#run">Run it</a>
+        <a href="#submit">Submit</a>
+        <a href="#pilot">Custom tasks</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Monthly coding-agent leaderboard</p>
+        <h1>Safe Sight Fresh Bug-Fix Index</h1>
+        <p class="lede">Coding agents fix real bugs from open-source pull requests that were merged shortly before each monthly release. Every task is graded by running the project's tests, and every score is computed by Safe Sight Analytics against held-out answers.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#results">See the results</a>
+          <a class="btn" href="#submit">Submit a model</a>
+          <a class="btn" href="https://safesightanalytics.com/data-products">Custom tasks / pilot</a>
+        </div>
+        <dl class="facts" id="facts">
+          <div><dt>Latest slice</dt><dd data-fact="slice">Dec 2026</dd></div>
+          <div><dt>Tasks in slice</dt><dd data-fact="tasks">30</dd></div>
+          <div><dt>Best model</dt><dd data-fact="best">gemini-3.8-flash, 50.0%</dd></div>
+          <div><dt>Results updated</dt><dd data-fact="updated">2026-12-28</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="results" class="wrap section">
+      <div class="section-head">
+        <h2>Results</h2>
+        <div class="slice-picker">
+          <label for="slice">Slice</label>
+          <select id="slice"></select>
+        </div>
+      </div>
+      <p class="muted" id="slice-meta">2026-12 slice: 30 tasks from 25 repositories. Pull requests merged 2026-12-10 to 2026-12-27. Go 14, Python 8, TypeScript 5, JavaScript 3.</p>
+      <div class="table-scroll">
+        <table id="board">
+          <thead>
+            <tr>
+              <th scope="col">Rank</th>
+              <th scope="col">Model / baseline</th>
+              <th scope="col">Slice</th>
+              <th scope="col" class="num">Resolved</th>
+              <th scope="col" class="num">% resolved</th>
+              <th scope="col" class="num">Go</th>
+              <th scope="col" class="num">Python</th>
+              <th scope="col" class="num">JavaScript</th>
+              <th scope="col" class="num">TypeScript</th>
+              <th scope="col">Harness</th>
+              <th scope="col" class="num">Step limit</th>
+              <th scope="col">Date</th>
+            </tr>
+          </thead>
+          <tbody id="board-body">
+            <tr class="ref"><td>1</td><td><strong>Gold Patch (Oracle Reference)</strong><span class="sub">Non-LLM reference</span></td><td>Dec 2026</td><td class="num">30/30</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num">100.0%</td><td>grade_leaderboard.py</td><td class="num">&mdash;</td><td>2026-12-28</td></tr>
+            <tr class="model"><td>2</td><td><strong>gemini-3.8-flash</strong><span class="sub">Safe Sight Analytics &middot; LLM agent</span></td><td>Dec 2026</td><td class="num">15/30</td><td class="num"><span class="bar" style="--p:50%"></span>50.0%</td><td class="num">85.7%</td><td class="num">12.5%</td><td class="num">0.0%</td><td class="num">40.0%</td><td>safesight-agent 0.2.0</td><td class="num">30</td><td>2026-12-28</td></tr>
+            <tr class="pending"><td>&mdash;</td><td><strong>gemini-3.5-flash-lite</strong><span class="sub">Safe Sight Analytics &middot; LLM agent</span></td><td>Dec 2026</td><td class="num" colspan="6">Pending: run paused at 17 of 30 tasks</td><td>safesight-agent 0.2.0</td><td class="num">30</td><td>2026-12-28</td></tr>
+            <tr class="ref"><td>3</td><td><strong>Empty Patch (No-Change Baseline)</strong><span class="sub">Non-LLM baseline</span></td><td>Dec 2026</td><td class="num">0/30</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td>grade_leaderboard.py</td><td class="num">&mdash;</td><td>2026-12-28</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="notes">
+        <li>A task is <strong>resolved</strong> only if every test added by the fix passes and every previously passing test still passes.</li>
+        <li>The gold patch and empty patch rows check the grader: the merged fix must resolve every task, and no change must resolve none.</li>
+        <li>Scores are reported per monthly slice and are never averaged across months. Per-language groups are small, so read those splits as descriptive.</li>
+        <li>Pending entries are incomplete runs. Partial runs are not scored or ranked.</li>
+      </ul>
+      <p class="muted small">Data: <a href="data/leaderboard.json">data/leaderboard.json</a>, generated from the published <a href="https://huggingface.co/spaces/safesightanalytics/safesight-fresh-bugfix-leaderboard">Fresh Bug-Fix leaderboard</a> by <code>scripts/build_index_data.py</code>.</p>
+    </section>
+
+    <section id="about" class="band">
+      <div class="wrap section">
+        <h2>What the benchmark is</h2>
+        <div class="grid two">
+          <div>
+            <p>Each month, Safe Sight Fresh Bug-Fix adds a slice of about 30 held-out tasks built from real bug-fix pull requests in permissively licensed open-source repositories (MIT, Apache-2.0 and similar). Earlier slices stay available.</p>
+            <p>Every task is execution-verified before it is included: the pull request's new tests fail on the commit before the fix and pass once the merged fix is applied, and existing tests keep passing.</p>
+            <p>The agent starts from the repository at the base commit and gets file, search, edit and shell tools. It returns a unified diff. The diff is applied, the held-out test patch is applied, and the project's tests run.</p>
+          </div>
+          <div class="card" id="slice-card">
+            <h3>Dec 2026 slice</h3>
+            <ul class="kv">
+              <li><span>Tasks</span><strong>30</strong></li>
+              <li><span>Repositories</span><strong>25</strong></li>
+              <li><span>Languages</span><strong>Go 14, Python 8, TypeScript 5, JavaScript 3</strong></li>
+              <li><span>Licenses</span><strong>MIT 24, Apache-2.0 6</strong></li>
+              <li><span>Merged</span><strong>Dec 10&ndash;27, 2026</strong></li>
+              <li><span>Tests</span><strong>148 fail-to-pass, 5,244 pass-to-pass</strong></li>
+            </ul>
+          </div>
+        </div>
+        <p>The public task files contain the repository, base commit, problem statement, language, license and merge date. Gold patches, test patches, test lists, test commands, fix commits and pull-request links are held out and used only for grading. The open-source harness is <a href="https://github.com/safesightanalytics/safesight-agent">safesight-agent</a> (Apache-2.0).</p>
+      </div>
+    </section>
+
+    <section id="freshness" class="wrap section">
+      <h2>Why freshness and contamination matter</h2>
+      <div class="grid three">
+        <div class="card">
+          <h3>Fixed benchmarks leak</h3>
+          <p>When a benchmark's tasks and answers are public and never change, they can end up in later training data. A high score may then reflect memorization rather than the ability to fix a new bug. Coding benchmarks built from public GitHub issues are especially exposed, because merged fixes and tests stay online.</p>
+        </div>
+        <div class="card">
+          <h3>New slices each month</h3>
+          <p>Fresh Bug-Fix uses bug fixes merged shortly before each monthly release, so each slice is newer than the models being scored on it. Slices do not overlap with each other or with our task packs, checked by instance id, repository and pull request, and repository and commit.</p>
+        </div>
+        <div class="card">
+          <h3>Freshness is not a guarantee</h3>
+          <p>Merged fixes are public on GitHub once merged. Agents must run without web access, and submissions that show web lookups of merged fixes are rejected. A model released after a slice's merge window could also have seen that slice. Later git history and host-file leaks found in harness 0.1.0 are closed in 0.2.0.</p>
+        </div>
+      </div>
+      <p class="muted">More detail, including the harness leak disclosure and limitations, is in the <a href="leaderboards-report.md">technical report</a>.</p>
+    </section>
+
+    <section id="run" class="band">
+      <div class="wrap section">
+        <h2>How to run it</h2>
+        <div class="grid two">
+          <div>
+            <h3>Free 10-task sample with Harbor</h3>
+            <p>The public Fresh Bug-Fix sample is published on <a href="https://hub.harborframework.com/orgs/safesightanalytics/datasets/fresh-bugfix-sample">Harbor Hub</a> as <code>safesightanalytics/fresh-bugfix-sample</code>. Each task has an instruction, a Dockerfile, a reference solution and a verifier that writes a 0/1 reward.</p>
+<pre><code>harbor download safesightanalytics/fresh-bugfix-sample
+harbor run -d safesightanalytics/fresh-bugfix-sample -a oracle</code></pre>
+            <p class="muted small">The sample tasks are public and include their answers, so they are for trying the format, not for leaderboard scores.</p>
+          </div>
+          <div>
+            <h3>Leaderboard slice with the PyPI harness</h3>
+            <p>Install <a href="https://pypi.org/project/safesight-agent/">safesight-agent</a>, download the month's public tasks from the <a href="https://huggingface.co/datasets/safesightanalytics/safesight-fresh-bugfix-leaderboard">dataset</a>, and run your model. Do not pass <code>--eval</code>: the tests are held out.</p>
+<pre><code>pip install safesight-agent
+hf download safesightanalytics/safesight-fresh-bugfix-leaderboard \
+  --repo-type dataset --local-dir fresh
+
+safesight run --env cve-fix --provider openai --model YOUR_MODEL \
+  --tasks fresh/data/2026-12.jsonl --max-steps 30 \
+  --output runs/fresh_bugfix_2026-12_YOUR_MODEL.jsonl</code></pre>
+            <p class="muted small">Bring your own model key. OpenAI, Anthropic, Gemini and OpenAI-compatible endpoints such as vLLM or Ollama are supported. Install bubblewrap so the agent's shell runs isolated and without network.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="submit" class="wrap section">
+      <h2>Submit a model</h2>
+      <p>Submitting is free. You run the model on your own compute and send us the outputs; we regrade them against the held-out answers. Self-reported scores are not used.</p>
+      <ol class="steps">
+        <li>Run your model on the current month's slice with the released <code>safesight-agent</code> harness, as shown above.</li>
+        <li>Convert the trajectories to a predictions file with one row per task, <code>{"instance_id": ..., "model_patch": ...}</code>. Include every task in the slice.</li>
+        <li>Put the predictions file and the trajectory file in one <code>.zip</code> archive.</li>
+        <li>Open a <a href="https://github.com/safesightanalytics/safesight-agent/issues/new?template=fresh_bugfix_index_submission.yml">Fresh Bug-Fix Index submission issue</a> (or a pull request that adds your results archive) with the model name, organization, harness version, step limit and slice.</li>
+      </ol>
+      <p>Full instructions and verification rules are in <a href="https://github.com/safesightanalytics/safesight-agent/blob/main/SUBMITTING.md">SUBMITTING.md</a>. Do not post API keys, personal contact details or other secrets in a public issue.</p>
+    </section>
+
+    <section id="pilot" class="cta">
+      <div class="wrap cta-inner">
+        <div>
+          <h2>Custom tasks or a pilot</h2>
+          <p>Need private, held-out tasks for your own models, or a monthly refresh built for your stack? Pilots are fixed price: $7,500 for 20 verified tasks.</p>
+        </div>
+        <a class="btn primary" href="https://safesightanalytics.com/data-products">Request custom tasks on safesightanalytics.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <p>&copy; 2026 Safe Sight Analytics, LLC</p>
+      <p class="links">
+        <a href="https://safesightanalytics.com">Website</a>
+        <a href="https://safesightanalytics.com/research">Research</a>
+        <a href="https://github.com/safesightanalytics/safesight-agent">GitHub</a>
+        <a href="https://huggingface.co/collections/safesightanalytics/safe-sight-agent-benchmarks">Hugging Face</a>
+        <a href="https://www.facebook.com/profile.php?id=61597969001932">Facebook</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+name: Fresh Bug-Fix Index submission
+description: Submit a model to the Safe Sight Fresh Bug-Fix Index (monthly coding leaderboard)
+title: "[Fresh Bug-Fix Index] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for submitting to the **Safe Sight Fresh Bug-Fix Index**. Please read [SUBMITTING.md](https://github.com/safesightanalytics/safesight-agent/blob/main/SUBMITTING.md) first.
+        Answers are held out, so send your predictions plus the trajectories from `safesight run`. We regrade every submission; self-reported scores are not used, and partial runs are not listed.
+        This issue is public. Do not include API keys, personal contact details or other secrets.
+        You can also submit by opening a pull request that adds your results archive and links to it here.
+  - type: input
+    id: month
+    attributes:
+      label: Month slice
+      description: The slice you ran, labeled by month.
+      placeholder: "2026-12"
+    validations:
+      required: true
+  - type: input
+    id: model_name
+    attributes:
+      label: Model name
+      description: As it should appear on the Index.
+    validations:
+      required: true
+  - type: input
+    id: organization
+    attributes:
+      label: Organization
+      description: Lab, company, or "Independent".
+    validations:
+      required: true
+  - type: input
+    id: harness_version
+    attributes:
+      label: Harness version
+      description: Output of `safesight --version`.
+      placeholder: "safesight-agent 0.2.1"
+    validations:
+      required: true
+  - type: input
+    id: max_steps
+    attributes:
+      label: Step limit
+      description: The `--max-steps` value used. The published baseline used 30.
+      placeholder: "30"
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Provider or endpoint type
+      placeholder: "e.g. OpenAI API, vLLM, Ollama, Anthropic API, Gemini API"
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Model card, paper or project link (optional)
+  - type: textarea
+    id: results
+    attributes:
+      label: Results files
+      description: |
+        Attach one .zip archive with preds_<model>_<month>.jsonl and the trajectory JSONL, or paste a public link to it.
+      placeholder: "Drop the .zip here, or paste a link"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (optional)
+      description: Prompting, temperature, or anything changed from the default harness.
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: The run used the released safesight-agent version named above, without changes to its prompts, tools or agent loop.
+          required: true
+        - label: The files cover every task in the slice and were not edited after the run.
+          required: true
+        - label: The agent had no internet access and no access to held-out answers or later git history.
+          required: true
+        - label: I understand that Safe Sight Analytics regrades every submission and may reject submissions that cannot be verified.
+          required: true

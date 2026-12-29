@@ -28,6 +28,8 @@ Every run records structured **open JSONL trajectories** (`safesight.trajectory.
 
 - **Source code:** [github.com/safesightanalytics/safesight-agent](https://github.com/safesightanalytics/safesight-agent)
 - **Website:** [safesightanalytics.com](https://safesightanalytics.com)
+- **Facebook:** [Safe Sight Analytics on Facebook](https://www.facebook.com/profile.php?id=61597969001932)
+- **Fresh Bug-Fix Index (leaderboard site source):** [docs/index.html](docs/index.html)
 - **SafeSight Agent Bench (460 SEC/CVE tasks):** [huggingface.co/datasets/safesightanalytics/safesight-agent-bench](https://huggingface.co/datasets/safesightanalytics/safesight-agent-bench)
 - **Public Leaderboard:** [huggingface.co/spaces/safesightanalytics/safesight-agent-bench-leaderboard](https://huggingface.co/spaces/safesightanalytics/safesight-agent-bench-leaderboard)
 - **CVE-Fix Tasks Free Sample (15 tasks):** [huggingface.co/datasets/safesightanalytics/safesight-cve-fix-tasks-sample](https://huggingface.co/datasets/safesightanalytics/safesight-cve-fix-tasks-sample)

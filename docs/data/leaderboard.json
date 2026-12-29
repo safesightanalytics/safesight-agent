@@ -1,0 +1,135 @@
+{
+  "title": "Safe Sight Fresh Bug-Fix Index",
+  "publisher": "Safe Sight Analytics, LLC",
+  "metric": "% resolved",
+  "latest_slice": "2026-12",
+  "results_updated": "2026-12-28",
+  "generated_by": "scripts/build_index_data.py",
+  "sources": [
+    "docs/data/sources/fresh-bugfix-leaderboard.csv",
+    "docs/data/sources/stats_<month>.json"
+  ],
+  "slices": [
+    {
+      "month": "2026-12",
+      "label": "Dec 2026",
+      "entries": [
+        {
+          "rank": 1,
+          "model": "Gold Patch (Oracle Reference)",
+          "organization": "Safe Sight Analytics",
+          "agent_type": "Non-LLM Reference (Scripted)",
+          "kind": "reference",
+          "status": "scored",
+          "resolved": 30,
+          "total": 30,
+          "resolved_pct": 100,
+          "by_language_pct": {
+            "Go": 100,
+            "Python": 100,
+            "JavaScript": 100,
+            "TypeScript": 100
+          },
+          "nonempty_patches": 30,
+          "avg_steps": null,
+          "avg_tool_calls": null,
+          "max_steps": null,
+          "harness": "grade_leaderboard.py",
+          "date": "2026-12-28",
+          "notes": "Applies the merged fix; verifies every task is solvable with the corrected grader."
+        },
+        {
+          "rank": 2,
+          "model": "gemini-3.8-flash",
+          "organization": "Safe Sight Analytics",
+          "agent_type": "LLM Agent",
+          "kind": "model",
+          "status": "scored",
+          "resolved": 15,
+          "total": 30,
+          "resolved_pct": 50,
+          "by_language_pct": {
+            "Go": 85.7,
+            "Python": 12.5,
+            "JavaScript": 0,
+            "TypeScript": 40
+          },
+          "nonempty_patches": 25,
+          "avg_steps": 29.93,
+          "avg_tool_calls": 30.53,
+          "max_steps": 30,
+          "harness": "safesight-agent 0.2.0",
+          "date": "2026-12-28",
+          "notes": "Baseline run by Safe Sight Analytics; safesight-agent 0.2.0 CVE-Fix coding environment; Gemini API; step limit 30. Graded with grade_leaderboard.py; test-file edits in the model patch are ignored so the held-out test patch can apply."
+        },
+        {
+          "rank": null,
+          "model": "gemini-3.5-flash-lite",
+          "organization": "Safe Sight Analytics",
+          "agent_type": "LLM Agent",
+          "kind": "model",
+          "status": "pending",
+          "resolved": null,
+          "total": null,
+          "resolved_pct": null,
+          "by_language_pct": {
+            "Go": null,
+            "Python": null,
+            "JavaScript": null,
+            "TypeScript": null
+          },
+          "nonempty_patches": null,
+          "avg_steps": null,
+          "avg_tool_calls": null,
+          "max_steps": 30,
+          "harness": "safesight-agent 0.2.0",
+          "date": "2026-12-28",
+          "notes": "Pending: run paused at 17 of 30 tasks; full score will be posted when it completes."
+        },
+        {
+          "rank": 3,
+          "model": "Empty Patch (No-Change Baseline)",
+          "organization": "Safe Sight Analytics",
+          "agent_type": "Non-LLM Baseline (Trivial)",
+          "kind": "baseline",
+          "status": "scored",
+          "resolved": 0,
+          "total": 30,
+          "resolved_pct": 0,
+          "by_language_pct": {
+            "Go": 0,
+            "Python": 0,
+            "JavaScript": 0,
+            "TypeScript": 0
+          },
+          "nonempty_patches": 0,
+          "avg_steps": null,
+          "avg_tool_calls": null,
+          "max_steps": null,
+          "harness": "grade_leaderboard.py",
+          "date": "2026-12-28",
+          "notes": "Submits no change; confirms unfixed tasks are not scored resolved."
+        }
+      ],
+      "tasks": 30,
+      "repos": 25,
+      "by_language": {
+        "go": 14,
+        "javascript": 3,
+        "typescript": 5,
+        "python": 8
+      },
+      "by_license": {
+        "MIT": 24,
+        "Apache-2.0": 6
+      },
+      "merged_from": "2026-12-10",
+      "merged_to": "2026-12-27",
+      "fail_to_pass_tests": 148,
+      "pass_to_pass_tests": 5244,
+      "models_scored": 1,
+      "best_model": "gemini-3.8-flash",
+      "best_model_pct": 50
+    }
+  ]
+}

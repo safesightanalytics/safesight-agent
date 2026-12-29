@@ -1,0 +1,29 @@
+{
+  "month": "2026-12",
+  "generated_at": "2026-12-28T13:01:13Z",
+  "tasks_total": 30,
+  "distinct_repos": 25,
+  "overlap_with_paid_or_sample": 0,
+  "by_ecosystem": {
+    "go": 14,
+    "npm": 8,
+    "pip": 8
+  },
+  "by_language": {
+    "go": 14,
+    "javascript": 3,
+    "typescript": 5,
+    "python": 8
+  },
+  "by_license": {
+    "MIT": 24,
+    "Apache-2.0": 6
+  },
+  "merged_date_range": {
+    "min": "2026-12-10T12:20:15Z",
+    "max": "2026-12-27T15:10:40Z"
+  },
+  "fail_to_pass_tests_total": 148,
+  "pass_to_pass_tests_total": 5244,
+  "pii_issues": []
+}
