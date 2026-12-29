@@ -31,6 +31,15 @@ def get_backend(
             provider_name="openai",
             timeout=timeout,
         )
+    if p == "groq":
+        return OpenAICompatBackend(
+            model=model or "openai/gpt-oss-120b",
+            base_url=base_url or "https://api.groq.com/openai/v1",
+            api_key=api_key,
+            api_key_env=api_key_env or "GROQ_API_KEY",
+            provider_name="groq",
+            timeout=timeout,
+        )
     if p == "openai-compat":
         if not base_url:
             raise ValueError("--base-url is required for provider 'openai-compat'.")
@@ -58,7 +67,9 @@ def get_backend(
             base_url=base_url or "https://generativelanguage.googleapis.com/v1beta",
             timeout=timeout,
         )
-    raise ValueError(f"Unknown provider: {provider!r}. Choose from: mock, openai, openai-compat, anthropic, gemini.")
+    raise ValueError(
+        f"Unknown provider: {provider!r}. Choose from: mock, openai, groq, openai-compat, anthropic, gemini."
+    )
 
 
 __all__ = [

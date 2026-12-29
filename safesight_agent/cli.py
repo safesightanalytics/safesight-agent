@@ -232,7 +232,7 @@ def build_parser() -> argparse.ArgumentParser:
     # safesight run
     p_run = sub.add_parser("run", help="Run an agent on research or cve-fix tasks and record JSONL trajectories.")
     p_run.add_argument("--env", required=True, choices=["research", "cve-fix"])
-    p_run.add_argument("--provider", default="mock", choices=["mock", "openai", "openai-compat", "anthropic", "gemini"])
+    p_run.add_argument("--provider", default="mock", choices=["mock", "openai", "groq", "openai-compat", "anthropic", "gemini"])
     p_run.add_argument("--model", default=None)
     p_run.add_argument("--base-url", default=None, help="Base URL for openai-compat or custom endpoints")
     p_run.add_argument("--api-key-env", default=None, help="Override API key environment variable")
