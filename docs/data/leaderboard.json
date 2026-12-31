@@ -3,7 +3,7 @@
   "publisher": "Safe Sight Analytics, LLC",
   "metric": "% resolved",
   "latest_slice": "2026-12",
-  "results_updated": "2026-12-30",
+  "results_updated": "2026-12-31",
   "generated_by": "scripts/build_index_data.py",
   "sources": [
     "docs/data/sources/fresh-bugfix-leaderboard.csv",
@@ -107,8 +107,8 @@
           "avg_tool_calls": null,
           "max_steps": 30,
           "harness": "safesight-agent 0.2.1",
-          "date": "2026-12-29",
-          "notes": "Partial (1/30 tasks graded, 0/1 Go resolved): paused on Groq Free daily token quota (200K TPD, 8K TPM with history compaction); full score will be posted when all 30 tasks complete."
+          "date": "2026-12-31",
+          "notes": "Partial (graded 2/30, 0/2 Go resolved): paused on Groq Free daily token quota (200K TPD, 8K TPM with history compaction); full score will be posted when all 30 tasks complete."
         },
         {
           "rank": null,
@@ -131,8 +131,8 @@
           "avg_tool_calls": null,
           "max_steps": 30,
           "harness": "safesight-agent 0.2.1",
-          "date": "2026-12-30",
-          "notes": "Partial (graded 2/30, 0/2 Go resolved): paused on Groq Free daily token quota (200K TPD, 8K TPM with history compaction); full score will be posted when all 30 tasks complete."
+          "date": "2026-12-31",
+          "notes": "Partial (graded 4/30, 0/4 Go resolved): paused on Groq Free daily request quota (100 RPD); full score will be posted when all 30 tasks complete."
         },
         {
           "rank": null,
@@ -155,8 +155,8 @@
           "avg_tool_calls": null,
           "max_steps": 30,
           "harness": "safesight-agent 0.2.1",
-          "date": "2026-12-29",
-          "notes": "Partial (1/30 tasks graded, 0/1 Go resolved): paused on Groq Free daily token quota (200K TPD, 8K TPM with history compaction); full score will be posted when all 30 tasks complete."
+          "date": "2026-12-31",
+          "notes": "Partial (graded 2/30, 0/2 Go resolved): paused on Groq Free daily token quota (200K TPD, 8K TPM with history compaction); full score will be posted when all 30 tasks complete."
         },
         {
           "rank": 3,
